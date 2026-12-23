@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Contact | Eternel Nettoyage à Annecy</title>
+<meta name="description" content="Contactez Eternel Nettoyage à Annecy par téléphone ou par formulaire pour un devis, un emploi ou une autre demande.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script src="kit.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+<p class="bandeau">Maquette de démonstration, site non officiel</p>
+<div class="wrap">
+<div class="avis"><a href="https://g.page/r/CRizmTY9hmMIEBM/review">Avis Google</a><a href="https://www.prestataire-nettoyage.fr/entreprise-eternel-nettoyage.fr">Prestataire Nettoyage</a></div>
+<a class="brand" href="index.html">Eternel Nettoyage</a>
+<nav aria-label="Principal"><ul class="menu"><li><a href="index.html">Accueil</a></li><li><a href="prestations.html">Prestations</a></li><li><a href="devis.html">Simulateur de devis</a></li><li><a href="articles.html">Articles</a></li><li><a href="contact.html" aria-current="page">Contact</a></li></ul></nav>
+<div class="header-actions"><a href="tel:+33970707591">09 70 70 75 91</a><a class="btn" href="devis.html">Demander un devis</a></div>
+</div>
+</header>
+<main>
+<section class="page-head"><div class="wrap">
+<h1>Contact</h1>
+<p class="lede">Appelez-nous ou écrivez-nous pour un devis, un emploi ou une autre demande.</p>
+<div class="ligne-info"><p><a href="tel:+33970707591">09 70 70 75 91</a></p><p><a href="tel:+33624853570">06 24 85 35 70</a></p><p>1 B chemin du Piou, 74940 Annecy</p></div>
+</div></section>
+<section class="section"><div class="wrap">
+<div class="section-head"><h2>Écrivez-nous</h2><p>Indiquez votre commune et l'objet de votre demande.</p></div>
+<form class="form" data-envoi="__API_URL__/api/contact">
+<label>Type de demande<select name="type_de_demande" required><option value="Devis">Devis</option><option value="Emploi">Emploi</option><option value="Autre">Autre</option></select></label>
+<div class="paire"><label>Nom<input name="name" autocomplete="name" required></label><label>Société<input name="societe" autocomplete="organization"></label></div>
+<div class="paire"><label>E-mail<input type="email" name="email" autocomplete="email" required></label><label>Téléphone<input type="tel" name="telephone" autocomplete="tel"></label></div>
+<div class="paire"><label>Code postal<input name="code_postal" inputmode="numeric" autocomplete="postal-code"></label><label>Commune<input name="commune" autocomplete="address-level2"></label></div>
+<label>Message<textarea name="message" required></textarea></label>
+<label class="accord"><input type="checkbox" name="accord_rgpd" value="oui" required><span>J'accepte que mes informations soient utilisées pour répondre à ma demande (<a href="https://www.eternel-nettoyage.fr/vie-privee.php">vie privée</a>).</span></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" type="submit">Envoyer ma demande</button>
+</form>
+</div></section>
+<section class="section alt"><div class="wrap">
+<div class="section-head"><h2>Autour d'Annecy</h2><p>Annecy, Annecy-le-Vieux, Menthon-Saint-Bernard, Talloires, Chavanod, vallée de l'Arve, Savoie</p></div>
+<p><a class="btn-ghost" href="#rappel-discret">Être rappelé</a></p>
+</div></section>
+</main>
+<footer class="site-footer nuit"><div class="wrap">
+<span class="logo"><img src="images/logo-eternel-nettoyage-dore-sur-fond-tra.svg" alt="Logo Eternel Nettoyage"></span>
+<ul><li>1 B chemin du Piou</li><li>74940 Annecy</li><li>SIREN 511 102 444</li></ul>
+<ul><li><a href="tel:+33970707591">09 70 70 75 91</a></li><li><a href="tel:+33624853570">06 24 85 35 70</a></li></ul>
+<ul><li><a href="https://www.eternel-nettoyage.fr/client">Espace client</a></li><li><a href="https://www.eternel-nettoyage.fr/legal.php">Mentions légales</a></li><li><a href="https://www.eternel-nettoyage.fr/vie-privee.php">Vie privée</a></li></ul>
+</div></footer>
+<aside class="rappel-discret" id="rappel-discret" aria-label="Être rappelé">
+<p>Laissez votre numéro pour être rappelé.</p>
+<form class="form-rappel" data-envoi="__API_URL__/api/contact"><input type="tel" name="telephone" aria-label="Votre numéro de téléphone" placeholder="06 00 00 00 00" required><button class="btn" type="submit">Être rappelé</button></form>
+</aside>
+</body>
+</html>
