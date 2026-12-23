@@ -114,10 +114,16 @@
     const wiped = () => {
       try { g.getImageData(0, 0, 1, 1); } catch { return 0; } /* page ouverte depuis un dossier */
       let seen = 0, open = 0;
+      /* le panneau cache une partie de la vitre : compter seulement ce que le visiteur peut essuyer */
+      const box = scene.getBoundingClientRect(), panel = $(".enseigne-scene", scene)?.getBoundingClientRect();
       for (let y = 0.1; y < 1; y += 0.16)
-        for (let x = 0.05; x < 1; x += 0.09, seen++)
-          if (g.getImageData(canvas.width * x, canvas.height * y, 1, 1).data[3] < 40) open++;
-      return open / seen;
+        for (let x = 0.05; x < 1; x += 0.09) {
+          const px = canvas.width * x, py = canvas.height * y, cx = box.left + px, cy = box.top + py;
+          if (panel && cx > panel.left && cx < panel.right && cy > panel.top && cy < panel.bottom) continue;
+          seen++;
+          if (g.getImageData(px, py, 1, 1).data[3] < 40) open++;
+        }
+      return seen ? open / seen : 0;
     };
     const done = () => {
       clean = true;
@@ -482,7 +488,7 @@
       entries.forEach((e) => (e.isIntersecting ? busy.add(e.target) : busy.delete(e.target)));
       if (!card.hidden) { if (busy.size && !asked) show(false); } else button.hidden = busy.size > 0;
     }, { rootMargin: "0px 0px -12% 0px" });
-    $$(".hero-vue, .hero-photo, .hero-split, .hero-type, .page-head, .form, .rappel, .site-footer").forEach((x) => watch.observe(x));
+    $$(".scene, .hero-vue, .hero-photo, .hero-split, .hero-type, .page-head, .form, .rappel, .site-footer").forEach((x) => watch.observe(x));
     const start = scrollY;
     addEventListener("scroll", () => {
       if (seen || busy.size || innerWidth < 900 || scrollY - start < innerHeight * 1.6) return;
