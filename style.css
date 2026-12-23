@@ -363,5 +363,168 @@ a { color: var(--accent); text-underline-offset: 0.22em; }
   .reflet.pret::after { animation: reflet 5.2s ease-in-out infinite alternate; }
 }
 @keyframes reflet { to { background-position: -160% 0; } }
-/* kit.js d8f8e85a962e */
-/* kit-hoxydre 07a9b0f45933 */
+
+/* ---- Grandes compositions : ce qui donne sa présence au site ---- */
+/* Mur d'offres : tuiles de tailles différentes, la photo fait la tuile, le nom posé sur une plaque */
+.mur { display: grid; gap: 0.75rem; grid-template-columns: 1fr; margin: 0; padding: 0; list-style: none; }
+.mur > li { position: relative; min-height: 17rem; }
+.mur > li[hidden] { display: none; }
+.mur a { position: absolute; inset: 0; display: grid; align-items: end; overflow: hidden; border-radius: var(--rayon); color: inherit; text-decoration: none; }
+.mur figure { position: absolute; inset: 0; margin: 0; }
+.mur figure img { width: 100%; height: 100%; object-fit: cover; }
+.mur .plaque { position: relative; max-width: 88%; justify-self: start; padding: 1.1rem 1.4rem 1.15rem; background: var(--fond); color: var(--texte); border-top-right-radius: var(--rayon); }
+.mur .plaque h3 { margin: 0; font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.75rem); }
+.mur .plaque p { margin: 0.35rem 0 0; font-size: 1rem; line-height: 1.45; color: var(--doux); }
+.mur a:hover .plaque, .mur a:focus-visible .plaque { background: var(--accent); color: var(--sur-accent); }
+.mur a:hover .plaque p, .mur a:focus-visible .plaque p { color: inherit; }
+
+/* Chapitres : une grande photo reste à l'écran pendant qu'on lit, la suivante vient la recouvrir */
+.chapitres > article { display: grid; scroll-margin-top: 6rem; }
+.chapitres figure { margin: 0; overflow: hidden; }
+.chapitres figure img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+.chapitres .texte { padding: 2rem 1.25rem 3.5rem; }
+.chapitres .texte h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.6rem); }
+.chapitres .list { margin-block: 1.75rem; }
+.chapitres > article:nth-child(even) { background: var(--fond-2); }
+
+/* Phrase géante sur toute la largeur : une vraie phrase du client */
+.manifeste { padding-block: clamp(4rem, 9vw, 8rem); background: var(--sombre, var(--texte)); color: #FFFFFF; }
+.manifeste h2, .manifeste .grand { max-width: 20ch; margin: 0; font-family: var(--titre); font-weight: var(--titre-poids); letter-spacing: var(--titre-espace); font-size: clamp(2.6rem, 1.2rem + 6vw, 7rem); line-height: 1; text-wrap: balance; }
+.manifeste p:not(.grand) { max-width: 40rem; margin: clamp(1.75rem, 3vw, 3rem) 0 0 auto; font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem); color: #E4EAE8; }
+
+/* Ruban : lieux ou métiers en très grand, qui glissent avec le défilement de la page */
+.ruban { overflow: hidden; padding-block: clamp(1.25rem, 2.5vw, 2.25rem); background: var(--accent); color: var(--sur-accent); }
+.ruban ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 2.5rem; margin: 0; padding: 0 1.25rem; list-style: none; }
+.ruban li { font-family: var(--titre); font-weight: var(--titre-poids); font-size: clamp(1.5rem, 1rem + 2.6vw, 3.4rem); line-height: 1.2; white-space: nowrap; }
+
+/* Journal : les articles du site, la photo d'abord */
+.journal { display: grid; gap: 2.5rem 1.75rem; margin: 0; padding: 0; list-style: none; }
+.journal a { display: block; color: inherit; text-decoration: none; }
+.journal figure { margin: 0 0 1rem; overflow: hidden; border-radius: var(--rayon); }
+.journal figure img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.journal time { display: block; margin-bottom: 0.35rem; font-size: 0.95rem; color: var(--doux); }
+.journal :is(h2, h3) { margin: 0; font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.45rem); line-height: 1.25; }
+.journal a:hover :is(h2, h3) { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
+
+/* Page d'article : une colonne de lecture */
+.lecture { width: min(100% - 2.5rem, 44rem); margin-inline: auto; padding-block: clamp(2rem, 4vw, 3.5rem) clamp(3.5rem, 7vw, 6rem); }
+.lecture p { max-width: none; }
+.lecture h2 { margin-top: 2.75rem; font-size: clamp(1.6rem, 1.35rem + 1vw, 2.2rem); }
+.lecture h3 { margin-top: 2rem; font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem); }
+.lecture li { margin-bottom: 0.5rem; }
+.article-tete time { display: block; margin-bottom: 0.75rem; color: var(--doux); }
+.article-tete figure { margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; }
+.article-tete figure img { width: 100%; height: clamp(15rem, 42vw, 32rem); object-fit: cover; border-radius: var(--rayon); }
+
+/* Nom en très grand avant le pied de page : signe la fin de chaque page */
+.enseigne { overflow: hidden; margin: 0; max-width: none; padding: clamp(1.5rem, 4vw, 3.5rem) 0 0; background: var(--sombre, var(--texte)); color: var(--neutre, #C9CFCC); text-align: center; font-family: var(--titre); font-weight: var(--titre-poids); letter-spacing: -0.04em; font-size: clamp(3.5rem, 17vw, 19rem); line-height: 0.8; white-space: nowrap; }
+
+@media (min-width: 40rem) {
+  .journal { grid-template-columns: 1fr 1fr; }
+  .mur { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 52rem) {
+  .mur { grid-template-columns: repeat(6, 1fr); grid-auto-rows: clamp(17rem, 25vw, 24rem); }
+  .mur > li { grid-column: span 2; min-height: 0; }
+  .mur > li:nth-child(7n + 1) { grid-column: span 4; }
+  .mur > li:nth-child(7n + 6), .mur > li:nth-child(7n) { grid-column: span 3; }
+  .mur > li:last-child:nth-child(7n + 3) { grid-column: 1 / -1; }
+  .mur > li:last-child:nth-child(7n + 1) { grid-column: 1 / -1; }
+  .mur > li:last-child:nth-child(7n + 4) { grid-column: span 4; }
+  .mur > li:last-child:nth-child(7n + 6) { grid-column: 1 / -1; }
+  .mur.filtre > li { grid-column: span 3; }
+  .journal { grid-template-columns: repeat(3, 1fr); gap: 3.5rem 2rem; }
+  .journal.une > li:first-child { grid-column: 1 / -1; }
+  .journal.une > li:first-child a { display: grid; grid-template-columns: 1.5fr 1fr; gap: 0 3rem; align-items: end; }
+  .journal.une > li:first-child figure { grid-row: span 2; margin: 0; }
+  .journal.une > li:first-child figure img { aspect-ratio: 16 / 9; }
+  .journal.une > li:first-child :is(h2, h3) { align-self: start; font-size: clamp(1.8rem, 1.2rem + 1.8vw, 2.75rem); line-height: 1.12; }
+  .chapitres > article { grid-template-columns: 1fr 1fr; min-height: 100svh; }
+  .chapitres > article > figure { position: sticky; top: 4.5rem; height: calc(100svh - 4.5rem); }
+  .chapitres > article > figure img { aspect-ratio: auto; }
+  .chapitres > article:nth-child(even) > figure { order: 2; }
+  .chapitres .texte { align-self: center; max-width: 38rem; padding: 5rem clamp(2rem, 5vw, 5.5rem); }
+}
+/* Mouvement lié au défilement : purement décoratif, absent des navigateurs qui ne le gèrent pas */
+@media (prefers-reduced-motion: no-preference) {
+  .mur figure img, .journal figure img { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .mur a:hover figure img, .journal a:hover figure img { transform: scale(1.05); }
+  .mur .plaque { transition: background-color 0.25s, color 0.25s; }
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes approche { from { transform: scale(1.18); } }
+    @keyframes glisse { from { transform: translateX(6vw); } to { transform: translateX(-6vw); } }
+    @keyframes leve { from { transform: translateY(35%); } }
+    .chapitres figure img, .split figure img, .article-tete figure img { animation: approche auto linear backwards; animation-timeline: view(); animation-range: entry; }
+    .chapitres figure, .split figure { overflow: hidden; }
+    .ruban ul { animation: glisse auto linear both; animation-timeline: view(); }
+    .enseigne { animation: none; }
+    .enseigne span { display: inline-block; animation: leve auto linear backwards; animation-timeline: view(); animation-range: entry; }
+  }
+}
+@media (min-width: 52rem) and (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .ruban ul { flex-wrap: nowrap; justify-content: center; width: max-content; min-width: 100%; margin-left: 50%; translate: -50% 0; }
+  }
+}
+
+/* ---- Scène d'ouverture immersive : tout l'écran, et un geste qui raconte le métier ---- */
+.scene { position: relative; isolation: isolate; display: grid; align-items: end; min-height: min(100svh - 5rem, 60rem); overflow: hidden; background: var(--sombre, #142226); color: #FFFFFF; }
+.scene .lieux { position: absolute; inset: 0; z-index: 0; margin: 0; padding: 0; list-style: none; }
+.scene .lieux li { position: absolute; inset: 0; }
+.scene .lieux li:not(:first-child):not(.ici), .scene.vivante .lieux li:not(.ici) { visibility: hidden; }
+.scene .lieux img { width: 100%; height: 100%; object-fit: cover; }
+.scene .lieux a { position: absolute; z-index: 1; right: 0; top: clamp(1.25rem, 4vw, 3rem); display: block; max-width: min(24rem, 80%); padding: 0.9rem 1.5rem; background: #FFFFFF; color: #142226; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); text-decoration: none; }
+.scene .lieux a::after { content: "Voir la prestation"; display: block; margin-top: 0.1rem; font-size: 0.95rem; text-decoration: underline; text-underline-offset: 0.25em; }
+.scene canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; touch-action: pan-y; transition: opacity 0.3s; pointer-events: none; }
+.scene .enseigne-scene { position: relative; z-index: 3; justify-self: start; width: min(100%, 44rem); padding: clamp(1.5rem, 3vw, 2.75rem) clamp(1.5rem, 5vw, 5rem) clamp(1.5rem, 3vw, 2.75rem) max(1.25rem, (100vw - 76rem) / 2); background: var(--sombre, #142226); }
+.scene .logo { width: clamp(7rem, 11vw, 10rem); margin-bottom: 1.25rem; }
+.scene h1 { margin-bottom: 0.75rem; font-size: clamp(2.35rem, 1.4rem + 3.6vw, 5rem); line-height: 0.98; }
+.scene .lede { margin: 0; color: #E4EAE8; font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem); }
+.scene .actions { margin-top: 1.5rem; }
+.scene :focus-visible { outline-color: #FFFFFF; }
+.scene .consigne { position: absolute; z-index: 2; left: 77%; top: 46%; max-width: none; margin: 0; padding: 0; translate: -50% -50%; color: #142226; font-family: var(--titre); font-size: clamp(1.5rem, 1rem + 2.4vw, 3.2rem); line-height: 1.1; text-align: center; text-wrap: balance; width: min(40%, 30rem); pointer-events: none; transition: opacity 0.35s; }
+.scene.geste .consigne { opacity: 0; }
+.scene .raclette { position: absolute; z-index: 2; left: 0; top: 0; width: 0.6rem; height: clamp(5.5rem, 14vw, 11rem); margin: calc(clamp(5.5rem, 14vw, 11rem) / -2) 0 0 0; background: #142226; border-radius: 2px; opacity: 0; pointer-events: none; }
+.scene .raclette::after { content: ""; position: absolute; left: 100%; top: calc(50% - 0.35rem); width: clamp(3rem, 7vw, 6rem); height: 0.7rem; background: var(--accent); border-radius: 0 0.35rem 0.35rem 0; }
+.scene.geste:not(.propre) .raclette { opacity: 1; }
+.scene .suivant { position: absolute; z-index: 3; right: 0; top: calc(clamp(1.25rem, 4vw, 3rem) + 6.5rem); min-height: 3.25rem; padding: 0.8rem 1.4rem; border: 0; background: var(--accent); color: var(--sur-accent); font: inherit; font-weight: 500; cursor: pointer; visibility: hidden; }
+.scene.propre .suivant { visibility: visible; }
+.scene.vivante:not(.propre) .lieux a { visibility: hidden; }
+@media (max-width: 51.99rem) {
+  .scene { min-height: calc(100svh - 7rem); }
+  .scene .consigne { left: 50%; top: 20%; width: 90%; }
+}
+/* Autres scènes : la porte s'ouvre sur le lieu ; ou la photo s'avance pendant qu'on descend */
+.scene[data-scene="ouvre"]::before, .scene[data-scene="ouvre"]::after { content: ""; position: absolute; z-index: 2; top: 0; bottom: 0; width: 50.2%; background: var(--sombre, #142226); transform: scaleX(0); }
+.scene[data-scene="ouvre"]::before { left: 0; transform-origin: left; }
+.scene[data-scene="ouvre"]::after { right: 0; transform-origin: right; }
+@media (prefers-reduced-motion: no-preference) {
+  .scene.propre .lieux li.ici a, .scene.propre .suivant { animation: monte 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .scene[data-scene="ouvre"]::before, .scene[data-scene="ouvre"]::after { animation: ouvre 1.5s 0.35s cubic-bezier(0.7, 0, 0.2, 1) backwards; }
+  @keyframes ouvre { from { transform: scaleX(1); } }
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .scene[data-scene="avance"] .lieux img { animation: avance auto linear both; animation-timeline: view(); animation-range: exit; }
+    @keyframes avance { to { transform: scale(1.35); } }
+  }
+}
+/* signature biseau */
+/* Coin coupé net, comme un coup de raclette : photos, plaques et bandes suivent la même diagonale */
+.split figure, .page-head figure, .journal figure, .rail figure, .card figure, .hero-split figure, .article-tete figure { border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--coin, 3.5rem)), calc(100% - var(--coin, 3.5rem)) 100%, 0 100%); }
+.mosaic figure, .journal figure, .rail figure, .card figure { --coin: 2.25rem; }
+.mur a { border-radius: 0; clip-path: polygon(0 0, calc(100% - 2.75rem) 0, 100% 2.75rem, 100% 100%, 0 100%); }
+.mur .plaque { padding-right: 3rem; clip-path: polygon(0 0, calc(100% - 1.75rem) 0, 100% 1.75rem, 100% 100%, 0 100%); }
+.manifeste, .cta { margin-block: -1px; clip-path: polygon(0 0, 100% clamp(1.5rem, 4vw, 4rem), 100% 100%, 0 calc(100% - clamp(1.5rem, 4vw, 4rem))); padding-block: clamp(6rem, 12vw, 11rem); }
+.scene .enseigne-scene { padding-right: clamp(4rem, 9vw, 8rem); clip-path: polygon(0 0, calc(100% - clamp(3rem, 7vw, 6rem)) 0, 100% clamp(3rem, 7vw, 6rem), 100% 100%, 0 100%); }
+/* Le geste de l'accueil continue : chaque grande photo se nettoie quand on arrive dessus */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes nettoie { from { transform: translateX(0) skewX(-14deg); } to { transform: translateX(165%) skewX(-14deg); } }
+    .chapitres > article > figure, .split figure, .article-tete figure { position: relative; view-timeline: --photo; }
+    .chapitres > article > figure::after, .split figure::after, .article-tete figure::after { content: ""; position: absolute; inset: 0 -30%; background: rgb(232 238 238 / 0.72); border-left: 0.6rem solid var(--accent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); pointer-events: none; animation: nettoie auto linear both; animation-timeline: --photo; animation-range: entry 45% cover 48%; }
+  }
+}
+@media (min-width: 52rem) {
+  .chapitres > article > figure { position: sticky; }
+}
+/* kit.js 7008c41075fb */
+/* kit-hoxydre db28991507f1 */
