@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Simulateur de devis | Eternel Nettoyage, Annecy</title>
+<meta name="description" content="Décrivez votre besoin de nettoyage autour d'Annecy en trois étapes et demandez un pré-devis gratuit par e-mail.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script src="kit.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+<p class="bandeau">Maquette de démonstration, site non officiel</p>
+<div class="wrap">
+<div class="avis"><a href="https://g.page/r/CRizmTY9hmMIEBM/review">Avis Google</a><a href="https://www.prestataire-nettoyage.fr/entreprise-eternel-nettoyage.fr">Prestataire Nettoyage</a></div>
+<a class="brand" href="index.html">Eternel Nettoyage</a>
+<nav aria-label="Principal"><ul class="menu">
+<li><a href="index.html">Accueil</a></li>
+<li><a href="prestations.html">Prestations</a></li>
+<li><a href="devis.html" aria-current="page">Simulateur de devis</a></li>
+<li><a href="articles.html">Articles</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul></nav>
+<div class="header-actions"><a href="tel:+33970707591">09 70 70 75 91</a><a class="btn" href="devis.html">Demander un devis</a></div>
+</div>
+</header>
+<main>
+<section class="page-head"><div class="wrap"><h1>Simulateur de devis</h1><p class="lede">Trois étapes pour demander votre pré-devis gratuit par e-mail.</p></div></section>
+<section class="section nuit" id="devis"><div class="wrap duo-form">
+<div>
+<h2>Décrivez votre besoin</h2>
+<p>Cochez les prestations, précisez le lieu et le travail, puis laissez vos coordonnées.</p>
+<p><a href="#rappel-discret">Je préfère être rappelé</a></p>
+</div>
+<form class="form etapes" data-envoi="__API_URL__/api/contact">
+<fieldset data-etape="Prestations">
+<legend>Que faut-il nettoyer ?</legend>
+<div class="choix" data-requis>
+<label><input type="checkbox" name="prestation" value="Entretien / ménage régulier">Entretien / ménage régulier</label>
+<label><input type="checkbox" name="prestation" value="Nettoyage fin de chantier">Nettoyage fin de chantier</label>
+<label><input type="checkbox" name="prestation" value="Nettoyage / décapage terrasse">Nettoyage / décapage terrasse</label>
+<label><input type="checkbox" name="prestation" value="Nettoyage copropriété">Nettoyage copropriété</label>
+<label><input type="checkbox" name="prestation" value="Soufflage / Nettoyage parking">Soufflage / Nettoyage parking</label>
+<label><input type="checkbox" name="prestation" value="Décapage, cirage sol thermoplastique">Décapage, cirage sol thermoplastique</label>
+<label><input type="checkbox" name="prestation" value="Shampouinage moquette">Shampouinage moquette</label>
+<label><input type="checkbox" name="prestation" value="Enlèvement de chewing-gum / tous supports">Enlèvement de chewing-gum / tous supports</label>
+<label><input type="checkbox" name="prestation" value="Lavage tous types de sols">Lavage tous types de sols</label>
+<label><input type="checkbox" name="prestation" value="Lavage de vitres jusqu'à 25 mètres de hauteur">Lavage de vitres jusqu'à 25 mètres de hauteur</label>
+<label><input type="checkbox" name="prestation" value="Nettoyage façade (bardage, crépi, ciment…)">Nettoyage façade (bardage, crépi, ciment…)</label>
+<label><input type="checkbox" name="prestation" value="Autre prestation">Autre prestation</label>
+</div>
+</fieldset>
+<fieldset data-etape="Détails">
+<legend>Quel travail, où et quand ?</legend>
+<label>Travail à réaliser<textarea name="travail"></textarea></label>
+<div class="paire">
+<label>Surface approximative (m²)<input name="surface" inputmode="numeric"></label>
+<label>Date souhaitée<input type="date" name="date"></label>
+</div>
+<label>Fréquence<select name="frequence"><option value="Intervention ponctuelle">Intervention ponctuelle</option><option value="Contrat régulier">Contrat régulier</option><option value="À définir">À définir</option></select></label>
+</fieldset>
+<fieldset data-etape="Coordonnées">
+<legend>Où envoyer le pré-devis ?</legend>
+<div class="paire">
+<label>Nom<input name="name" autocomplete="name" required></label>
+<label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+</div>
+<div class="paire">
+<label>Téléphone<input type="tel" name="telephone" autocomplete="tel"></label>
+<label>Société<input name="societe" autocomplete="organization"></label>
+</div>
+<label>Adresse<input name="adresse" autocomplete="street-address"></label>
+</fieldset>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" type="submit">Recevoir le pré-devis</button>
+</form>
+</div></section>
+</main>
+<footer class="site-footer nuit"><div class="wrap">
+<span class="logo"><img src="images/logo-eternel-nettoyage-dore-sur-fond-tra.svg" alt="Eternel Nettoyage"></span>
+<ul>
+<li>1 B chemin du Piou</li>
+<li>74940 Annecy</li>
+<li>SIREN 511 102 444</li>
+</ul>
+<ul>
+<li><a href="tel:+33970707591">09 70 70 75 91</a></li>
+<li><a href="tel:+33624853570">06 24 85 35 70</a></li>
+<li><a href="contact.html">Nous écrire</a></li>
+</ul>
+<ul>
+<li><a href="https://www.eternel-nettoyage.fr/client">Espace client</a></li>
+<li><a href="https://www.eternel-nettoyage.fr/legal.php">Mentions légales</a></li>
+<li><a href="https://www.eternel-nettoyage.fr/vie-privee.php">Vie privée</a></li>
+</ul>
+</div></footer>
+<aside class="rappel-discret" id="rappel-discret" aria-label="Être rappelé">
+<p>Laissez votre numéro pour être rappelé.</p>
+<form class="form-rappel" data-envoi="__API_URL__/api/contact"><input type="tel" name="telephone" aria-label="Votre numéro de téléphone" placeholder="06 00 00 00 00"><button class="btn" type="submit">Être rappelé</button></form>
+</aside>
+</body>
+</html>
