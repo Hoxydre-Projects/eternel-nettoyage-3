@@ -25,8 +25,10 @@
 <div>
 <h1>Contact</h1>
 <p class="lede">Appelez-nous ou écrivez-nous pour un devis, un emploi ou une autre demande.</p>
-<div class="ligne-info"><p><a href="tel:+33970707591">09 70 70 75 91</a></p><p><a href="tel:+33624853570">06 24 85 35 70</a></p><p>1 B chemin du Piou, 74940 Annecy</p></div>
-<figure><img src="images/balai-microfibre-sur-un-parquet-bureaux.svg" alt="Balai microfibre sur un parquet"></figure>
+<a class="numero" href="tel:+33970707591">09 70 70 75 91</a>
+<a class="numero" href="tel:+33624853570">06 24 85 35 70</a>
+<p>1 B chemin du Piou<br>74940 Annecy</p>
+<p><a class="btn-ghost" href="#rappel-discret">Être rappelé</a></p>
 </div>
 <form class="form" data-envoi="__API_URL__/api/contact">
 <label>Type de demande<select name="type_de_demande" required><option value="Devis">Devis</option><option value="Emploi">Emploi</option><option value="Autre">Autre</option></select></label>
@@ -39,16 +41,20 @@
 <button class="btn" type="submit">Envoyer ma demande</button>
 </form>
 </div></section>
+
+<div class="vue" data-essuie>
+<img src="images/balai-microfibre-sur-un-parquet-bureaux.svg" alt="Balai microfibre sur un parquet">
+</div>
+
 <section class="section alt"><div class="wrap">
-<div class="section-head"><h2>Autour d'Annecy</h2><p>Annecy, Annecy-le-Vieux, Menthon-Saint-Bernard, Talloires, Chavanod, vallée de l'Arve, Savoie</p></div>
-<p><a class="btn-ghost" href="#rappel-discret">Être rappelé</a></p>
+<div class="section-head"><h2>Villes desservies</h2><p>Annecy, Annecy-le-Vieux, Menthon-Saint-Bernard, Talloires, Chavanod, vallée de l'Arve, Savoie</p></div>
 </div></section>
 </main>
 <footer class="site-footer nuit"><div class="wrap">
-<span class="logo"><img src="images/logo-eternel-nettoyage-dore-sur-fond-tra.svg" alt="Logo Eternel Nettoyage"></span>
+<span class="logo"><img src="images/logo-eternel-nettoyage-dore-sur-fond-tra.svg" alt="Eternel Nettoyage"></span>
 <ul><li>1 B chemin du Piou</li><li>74940 Annecy</li><li>SIREN 511 102 444</li></ul>
-<ul><li><a href="tel:+33970707591">09 70 70 75 91</a></li><li><a href="tel:+33624853570">06 24 85 35 70</a></li></ul>
-<ul><li><a href="https://www.eternel-nettoyage.fr/client">Espace client</a></li><li><a href="https://www.eternel-nettoyage.fr/legal.php">Mentions légales</a></li><li><a href="https://www.eternel-nettoyage.fr/vie-privee.php">Vie privée</a></li></ul>
+<ul><li><a href="tel:+33970707591">09 70 70 75 91</a></li><li><a href="tel:+33624853570">06 24 85 35 70</a></li><li><a href="#rappel-discret">Être rappelé</a></li></ul>
+<ul><li><a href="https://www.eternel-nettoyage.fr/client">Espace client</a></li><li><a href="https://www.eternel-nettoyage.fr/legal.php">Mentions légales</a></li><li><a href="https://www.eternel-nettoyage.fr/vie-privee.php">Vie privée</a></li><li><a href="https://pixabay.com">Photos : Pixabay</a></li></ul>
 </div></footer>
 <aside class="rappel-discret" id="rappel-discret" aria-label="Être rappelé">
 <p>Laissez votre numéro pour être rappelé.</p>
