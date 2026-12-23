@@ -18,20 +18,21 @@
 <a class="brand" href="index.html">Eternel Nettoyage</a>
 <nav aria-label="Principal"><ul class="menu">
 <li><a href="index.html">Accueil</a></li>
-<li><a href="prestations.html">Prestations</a></li><li><a href="devis.html">Simulateur de devis</a></li>
+<li><a href="prestations.html">Prestations</a></li>
+<li><a href="devis.html" aria-current="page">Simulateur de devis</a></li>
 <li><a href="articles.html">Articles</a></li>
 <li><a href="contact.html">Contact</a></li>
 </ul></nav>
-<div class="header-actions"><a href="tel:+33970707591">09 70 70 75 91</a><a class="btn" href="devis.html" aria-current="page">Demander un devis</a></div>
+<div class="header-actions"><a href="tel:+33970707591">09 70 70 75 91</a><a class="btn" href="devis.html">Demander un devis</a></div>
 </div>
 </header>
 <main>
-<section class="section nuit" id="devis"><div class="wrap duo-form">
+<section class="section nuit" id="devis">
+<div class="wrap duo-form">
 <div>
 <h1>Simulateur de devis</h1>
 <p>Trois étapes pour demander votre pré-devis gratuit par e-mail.</p>
 <p><a class="btn-ghost" href="#rappel-discret">Je préfère être rappelé</a></p>
-<figure><img src="images/escalier-suspendu-en-bois-premier-ecran.svg" alt="Escalier suspendu en bois avec garde-corps en verre"></figure>
 </div>
 <form class="form etapes" data-envoi="__API_URL__/api/contact">
 <fieldset data-etape="Prestations">
@@ -75,7 +76,11 @@
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="btn" type="submit">Recevoir le pré-devis</button>
 </form>
-</div></section>
+</div>
+<div class="wrap page-head">
+<figure><img src="images/escalier-suspendu-en-bois-premier-ecran.svg" alt="Escalier suspendu en bois avec garde-corps en verre"></figure>
+</div>
+</section>
 </main>
 <footer class="site-footer nuit"><div class="wrap">
 <span class="logo"><img src="images/logo-eternel-nettoyage-dore-sur-fond-tra.svg" alt="Eternel Nettoyage"></span>
@@ -93,11 +98,12 @@
 <li><a href="https://www.eternel-nettoyage.fr/client">Espace client</a></li>
 <li><a href="https://www.eternel-nettoyage.fr/legal.php">Mentions légales</a></li>
 <li><a href="https://www.eternel-nettoyage.fr/vie-privee.php">Vie privée</a></li>
+<li><a href="https://pixabay.com">Photos : Pixabay</a></li>
 </ul>
 </div></footer>
 <aside class="rappel-discret" id="rappel-discret" aria-label="Être rappelé">
 <p>Laissez votre numéro pour être rappelé.</p>
-<form class="form-rappel" data-envoi="__API_URL__/api/contact"><input type="tel" name="telephone" aria-label="Votre numéro de téléphone" placeholder="06 00 00 00 00"><button class="btn" type="submit">Être rappelé</button></form>
+<form class="form-rappel" data-envoi="__API_URL__/api/contact"><input type="tel" name="telephone" aria-label="Votre numéro de téléphone" placeholder="06 00 00 00 00" required><button class="btn" type="submit">Être rappelé</button></form>
 </aside>
 </body>
 </html>
