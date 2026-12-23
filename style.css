@@ -192,6 +192,18 @@ a { color: var(--accent); text-underline-offset: 0.22em; }
 .avis { display: flex; gap: 0.6rem; }
 .avis a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0 0.8rem; border: 1px solid var(--neutre, var(--ligne)); border-radius: var(--rayon-btn); font-size: 0.92rem; text-decoration: none; background: var(--fond); color: var(--texte); white-space: nowrap; }
 .avis a:hover { border-color: var(--accent); }
+/* En-tête complet (avis, cinq pages, téléphone, devis) : une seule ligne sur ordinateur */
+@media (min-width: 72rem) {
+  .site-header:has(.avis) .wrap { flex-wrap: nowrap; gap: 0 1rem; }
+  .site-header:has(.avis) .menu { flex-wrap: nowrap; gap: 0 1rem; }
+  .site-header:has(.avis) .menu a { font-size: 0.9rem; white-space: nowrap; }
+  .site-header:has(.avis) .brand { font-size: 1.2rem; white-space: nowrap; }
+  .site-header:has(.avis) .header-actions { flex-wrap: nowrap; gap: 0 0.8rem; }
+  .site-header:has(.avis) .header-actions a { font-size: 0.9rem; white-space: nowrap; }
+  .site-header:has(.avis) .header-actions .btn { padding: 0.7rem 0.8rem; }
+  .avis { gap: 0.4rem; }
+  .avis a { gap: 0.35rem; padding: 0 0.55rem; font-size: 0.8rem; }
+}
 .avis svg { flex: none; width: 1.35rem; height: 1.35rem; }
 .menu-bouton { display: none; min-height: 44px; padding: 0 1.1rem; border: 0; border-radius: var(--rayon-btn); background: var(--accent); color: var(--sur-accent); font: inherit; font-weight: 500; cursor: pointer; }
 
@@ -228,6 +240,10 @@ a { color: var(--accent); text-underline-offset: 0.22em; }
 /* Bande d'une ligne : villes desservies, horaires */
 .ligne-info { padding: 1.25rem; border-bottom: 1px solid var(--ligne); }
 .ligne-info p { width: min(100%, 76rem); max-width: none; margin: 0 auto; }
+.ligne-info:has(p + p) { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; }
+.ligne-info:has(p + p) p { width: auto; margin: 0; }
+.wrap .ligne-info { padding-inline: 0; }
+.page-head .ligne-info { border-bottom: 0; padding-bottom: 0; }
 
 /* Offre qui défile, filtrable par type de client */
 .rail-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.75rem; }
@@ -348,4 +364,4 @@ a { color: var(--accent); text-underline-offset: 0.22em; }
 }
 @keyframes reflet { to { background-position: -160% 0; } }
 /* kit.js d8f8e85a962e */
-/* kit-hoxydre 4972ca5ebc85 */
+/* kit-hoxydre 07a9b0f45933 */
