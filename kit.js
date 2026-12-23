@@ -53,6 +53,134 @@
     box.classList.add("pret");
   });
 
+  /* Scène d'ouverture « à nettoyer » : <section class="scene" data-scene="essuie">. Le visiteur
+     fait le travail du métier : il essuie la vitre, et chaque lieu nettoyé dit son nom et mène à sa
+     page. Une consigne l'explique ; sans geste, la raclette passe seule. */
+  $$('.scene[data-scene="essuie"]').forEach((scene) => {
+    const places = $$(".lieux > li", scene);
+    if (!places.length || calm) return;
+    const canvas = el("canvas");
+    const g = canvas.getContext("2d", { willReadFrequently: true });
+    const touch = matchMedia("(pointer: coarse)").matches;
+    const hint = el("p", { className: "consigne" });
+    const tool = el("span", { className: "raclette" });
+    const next = el("button", { type: "button", className: "suivant", textContent: "Nettoyer le lieu suivant" });
+    [canvas, tool].forEach((x) => x.setAttribute("aria-hidden", "true"));
+    hint.setAttribute("role", "status");
+    scene.classList.add("vivante");
+    scene.append(canvas, hint, tool, next);
+    let current = 0, run = 0, last = null, clean = true, idle = 0, moves = 0, width = 0;
+    const photo = () => $("img", places[current]);
+    const size = () => Math.max(90, canvas.width * (touch ? 0.3 : 0.15));
+    const mist = () => {
+      const img = photo();
+      const w = (canvas.width = width = scene.clientWidth), h = (canvas.height = scene.clientHeight);
+      const k = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+      const iw = img.naturalWidth * k, ih = img.naturalHeight * k;
+      const small = el("canvas", { width: Math.ceil(w / 22), height: Math.ceil(h / 22) });
+      small.getContext("2d").drawImage(img, (w - iw) / 44, (h - ih) / 44, iw / 22, ih / 22);
+      g.globalCompositeOperation = "source-over";
+      g.imageSmoothingQuality = "high";
+      g.drawImage(small, 0, 0, w, h);
+      g.fillStyle = "rgba(232,238,238,.62)";
+      g.fillRect(0, 0, w, h);
+      /* gouttes : on reconnaît une vitre, pas une photo floue */
+      for (let i = 0; i < w * h / 5200; i++) {
+        const x = Math.random() * w, y = Math.random() * h, r = 0.8 + Math.random() ** 3 * 5;
+        g.fillStyle = `rgba(255,255,255,${0.25 + Math.random() * 0.4})`;
+        g.beginPath();
+        g.ellipse(x, y, r, r * 1.25, 0, 0, 7);
+        g.fill();
+        g.fillStyle = "rgba(20,34,38,.16)";
+        g.fillRect(x - r * 0.4, y + r * 0.8, r * 0.8, r * 0.4);
+      }
+      g.globalCompositeOperation = "destination-out";
+      g.lineCap = "butt";
+    };
+    const stroke = (x, y, wide) => {
+      const [a, b] = last || [x - 1, y];
+      for (const [k, alpha] of [[1, 0.35], [0.9, 1]]) {
+        g.globalAlpha = alpha;
+        g.lineWidth = wide * k;
+        g.lineCap = "round";
+        g.beginPath();
+        g.moveTo(a, b);
+        g.lineTo(x, y);
+        g.stroke();
+      }
+      g.globalAlpha = 1;
+      last = [x, y];
+    };
+    const wiped = () => {
+      try { g.getImageData(0, 0, 1, 1); } catch { return 0; } /* page ouverte depuis un dossier */
+      let seen = 0, open = 0;
+      for (let y = 0.1; y < 1; y += 0.16)
+        for (let x = 0.05; x < 1; x += 0.09, seen++)
+          if (g.getImageData(canvas.width * x, canvas.height * y, 1, 1).data[3] < 40) open++;
+      return open / seen;
+    };
+    const done = () => {
+      clean = true;
+      run++;
+      clearTimeout(idle);
+      g.clearRect(0, 0, canvas.width, canvas.height);
+      scene.classList.add("propre");
+      hint.textContent = "";
+    };
+    const squeegee = (ms) => {
+      const mine = ++run, w = canvas.width, h = canvas.height, rows = 3, band = h / rows;
+      let start = 0, row = -1;
+      const frame = (t) => {
+        if (mine !== run) return;
+        start ||= t;
+        const k = Math.min((t - start) / ms, 0.9999), r = Math.floor(k * rows), u = k * rows - r;
+        if (r !== row) { row = r; last = null; }
+        const x = r % 2 ? w * 1.1 - u * w * 1.2 : u * w * 1.2 - w * 0.1;
+        stroke(x, band * (r + 0.5), band * 1.25);
+        tool.style.transform = `translate(${x}px, ${band * (r + 0.5)}px)`;
+        if (k < 0.9999) requestAnimationFrame(frame);
+        else done();
+      };
+      scene.classList.add("geste");
+      requestAnimationFrame(frame);
+    };
+    const show = async (n) => {
+      current = n % places.length;
+      const mine = ++run, img = photo();
+      await img.decode().catch(() => {});
+      if (mine !== run || !img.naturalWidth) return;
+      places.forEach((p, i) => p.classList.toggle("ici", i === current));
+      scene.classList.remove("propre", "geste");
+      mist();
+      clean = false;
+      moves = 0;
+      last = null;
+      hint.textContent = touch ? "Passez le doigt pour nettoyer la vitre" : "Passez la souris pour nettoyer la vitre";
+      clearTimeout(idle);
+      idle = setTimeout(() => !clean && squeegee(2200), 6500);
+    };
+    scene.addEventListener("pointermove", (e) => {
+      const r = scene.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      if (clean) return;
+      scene.classList.add("geste");
+      tool.style.transform = `translate(${x}px, ${y}px)`;
+      run++;
+      stroke(x, y, size());
+      clearTimeout(idle);
+      idle = setTimeout(() => !clean && squeegee(1500), 2600);
+      if (++moves % 12 === 0 && wiped() > 0.55) squeegee(900);
+    }, { passive: true });
+    scene.addEventListener("pointerleave", () => (last = null));
+    next.onclick = () => show(current + 1);
+    if (places.length < 2) next.remove();
+    addEventListener("resize", () => {
+      if (scene.clientWidth === width) return;
+      if (clean) { canvas.width = width = scene.clientWidth; canvas.height = scene.clientHeight; }
+      else show(current);
+    });
+    show(0);
+  });
+
   /* Photos du premier écran. data-essuie : la photo arrive embuée, un coup de raclette la découvre,
      et le visiteur peut l'essuyer lui-même. Une photo remplace l'autre par le même geste. */
   $$(".vue").forEach((box) => {
@@ -144,6 +272,33 @@
     }
   });
 
+  /* Filtres par type de client, tirés de data-pour="Bureaux, Commerce" */
+  const filterBar = (items, done) => {
+    const names = (i) => (i.dataset.pour || "").split(",").map((x) => x.trim()).filter(Boolean);
+    const groups = [...new Set(items.flatMap(names))];
+    const filters = el("div", { className: "filtres" });
+    if (groups.length < 2) return filters;
+    filters.setAttribute("role", "group");
+    filters.setAttribute("aria-label", "Vous êtes");
+    ["Tout voir", ...groups].forEach((name, n) => {
+      const b = el("button", { type: "button", textContent: name });
+      b.setAttribute("aria-pressed", String(!n));
+      b.onclick = () => {
+        $$("button", filters).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        items.forEach((i) => (i.hidden = n > 0 && !names(i).includes(name)));
+        done(!n);
+      };
+      filters.append(b);
+    });
+    return filters;
+  };
+
+  /* Mur d'offres filtrable */
+  $$(".mur").forEach((wall) => {
+    const bar = filterBar($$(":scope > li", wall), (all) => wall.classList.toggle("filtre", !all));
+    if (bar.children.length) wall.before(el("div", { className: "rail-tete" }, bar));
+  });
+
   /* Offre qui défile : flèches, et filtres tirés de data-pour="Bureaux, Commerce" */
   $$(".rail").forEach((rail) => {
     const items = $$(":scope > li", rail);
@@ -161,24 +316,7 @@
     };
     before.onclick = () => move(-1);
     after.onclick = () => move(1);
-    const names = (i) => (i.dataset.pour || "").split(",").map((x) => x.trim()).filter(Boolean);
-    const groups = [...new Set(items.flatMap(names))];
-    const filters = el("div", { className: "filtres" });
-    if (groups.length > 1) {
-      filters.setAttribute("role", "group");
-      filters.setAttribute("aria-label", "Vous êtes");
-      ["Tout voir", ...groups].forEach((name, n) => {
-        const b = el("button", { type: "button", textContent: name });
-        b.setAttribute("aria-pressed", String(!n));
-        b.onclick = () => {
-          $$("button", filters).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-          items.forEach((i) => (i.hidden = n > 0 && !names(i).includes(name)));
-          rail.scrollLeft = 0;
-          limits();
-        };
-        filters.append(b);
-      });
-    }
+    const filters = filterBar(items, () => { rail.scrollLeft = 0; limits(); });
     rail.before(el("div", { className: "rail-tete" }, filters, box));
     rail.addEventListener("scroll", limits, { passive: true });
     addEventListener("resize", limits);
