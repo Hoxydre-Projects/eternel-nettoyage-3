@@ -367,7 +367,7 @@ a { color: var(--accent); text-underline-offset: 0.22em; }
   .avis svg { display: none; }
 }
 @media (min-width: 52rem) {
-  .hero-vue { grid-template-columns: minmax(25rem, 0.8fr) 1.2fr; min-height: min(100svh - 6rem, 52rem); }
+  .hero-vue { grid-template-columns: minmax(max(25rem, (100vw - 76rem) / 2 + 30rem), 0.8fr) 1.2fr; min-height: min(100svh - 6rem, 52rem); }
   .hero-vue .panneau { align-self: center; padding: 3rem clamp(1.5rem, 3vw, 3.5rem) 3rem max(1.25rem, (100vw - 76rem) / 2); }
   .vue { order: 0; }
   .duo-form { grid-template-columns: 0.75fr 1.5fr; gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
@@ -496,7 +496,7 @@ a { color: var(--accent); text-underline-offset: 0.22em; }
 .scene .lieux a { position: absolute; z-index: 1; right: 0; top: clamp(1.25rem, 4vw, 3rem); display: block; max-width: min(24rem, 80%); padding: 0.9rem 1.5rem; background: #FFFFFF; color: #142226; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); text-decoration: none; }
 .scene .lieux a::after { content: "Voir la prestation"; display: block; margin-top: 0.1rem; font-size: 0.95rem; text-decoration: underline; text-underline-offset: 0.25em; }
 .scene canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; touch-action: pan-y; transition: opacity 0.3s; pointer-events: none; }
-.scene .enseigne-scene { position: relative; z-index: 3; justify-self: start; width: min(100%, 44rem); padding: clamp(1.5rem, 3vw, 2.75rem) clamp(1.5rem, 5vw, 5rem) clamp(1.5rem, 3vw, 2.75rem) max(1.25rem, (100vw - 76rem) / 2); background: var(--sombre, #142226); }
+.scene .enseigne-scene { position: relative; z-index: 3; justify-self: start; width: min(100%, max(44rem, (100vw - 76rem) / 2 + 40rem)); padding: clamp(1.5rem, 3vw, 2.75rem) clamp(1.5rem, 5vw, 5rem) clamp(1.5rem, 3vw, 2.75rem) max(1.25rem, (100vw - 76rem) / 2); background: var(--sombre, #142226); }
 .scene .logo { width: clamp(7rem, 11vw, 10rem); margin-bottom: 1.25rem; }
 .scene h1 { margin-bottom: 0.75rem; font-size: clamp(2.35rem, 1.4rem + 3.6vw, 5rem); line-height: 0.98; }
 .scene .lede { margin: 0; color: #E4EAE8; font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem); }
@@ -547,4 +547,4 @@ a { color: var(--accent); text-underline-offset: 0.22em; }
   .chapitres > article > figure { position: sticky; }
 }
 /* kit.js b843edfbf38b */
-/* kit-hoxydre b289f400725a */
+/* kit-hoxydre dc1ee5515b52 */
