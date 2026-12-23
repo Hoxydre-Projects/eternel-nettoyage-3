@@ -1,1 +1,2 @@
-# eternel-nettoyage-3
+# Eternel Nettoyage
+Maquette de démonstration du site vitrine, non officielle.
